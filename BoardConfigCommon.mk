@@ -39,6 +39,14 @@ TARGET_COPY_OUT_VENDOR := vendor
 TARGET_USERIMAGES_SPARSE_EXT_DISABLED := true
 TARGET_USERIMAGES_USE_EXT4 := true
 
+# Root
+# Mount point for the boot partition, which the android-sdcard and
+# android-usb overlays mount in first stage init
+BOARD_ROOT_EXTRA_FOLDERS := boot
+
+# SELinux
+BOARD_SEPOLICY_DIRS += $(PLATFORM_PATH)/sepolicy
+
 # Properties
 TARGET_SYSTEM_PROP += $(PLATFORM_PATH)/system.prop
 

@@ -1,0 +1,2 @@
+# Mount point of the boot partition (android-sdcard and android-usb overlays)
+/boot                   u:object_r:rootfs:s0

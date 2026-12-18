@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Board connected to a TV or monitor: never turn the screen off -->
+    <integer name="def_screen_off_timeout">2147483647</integer>
+
+    <!-- No lock screen: while it shows, the keyguard turns the screen off after
+         a few seconds regardless of def_screen_off_timeout -->
+    <bool name="def_lockscreen_disabled">true</bool>
+</resources>

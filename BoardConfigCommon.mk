@@ -41,3 +41,7 @@ TARGET_USERIMAGES_USE_EXT4 := true
 
 # Properties
 TARGET_SYSTEM_PROP += $(PLATFORM_PATH)/system.prop
+
+# Audio
+# Android 10 dropped the legacy audio_policy.conf format
+USE_XML_AUDIO_POLICY_CONF := 1

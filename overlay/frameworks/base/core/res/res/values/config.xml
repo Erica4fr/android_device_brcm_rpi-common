@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- No hardware navigation keys: show the on-screen navigation bar -->
+    <bool name="config_showNavigationBar">true</bool>
+</resources>

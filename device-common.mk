@@ -22,6 +22,9 @@ $(call inherit-product, vendor/brcm/rpi-common/rpi-common-vendor.mk)
 
 PRODUCT_CHARACTERISTICS := tablet,nosdcard
 
+# Overlays
+DEVICE_PACKAGE_OVERLAYS += $(PLATFORM_PATH)/overlay
+
 # Audio
 # Generic HALs so audioserver can start. audio.primary.default is a stub
 # (no sound on HDMI or the headphone jack yet); USB sound cards use audio.usb.default.

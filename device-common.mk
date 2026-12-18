@@ -59,3 +59,14 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.ethernet.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.ethernet.xml \
     frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml \
     $(PLATFORM_PATH)/permissions/rpi_unavailable_features.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/rpi_unavailable_features.xml
+
+# Wi-Fi
+# No vendor Wi-Fi HAL: Android 10 then uses wlan0 (wifi.interface) directly,
+# with brcmfmac and wpa_supplicant over HIDL.
+PRODUCT_PACKAGES += \
+    wpa_supplicant
+
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml \
+    $(PLATFORM_PATH)/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf \
+    $(PLATFORM_PATH)/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf

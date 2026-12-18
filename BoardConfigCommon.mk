@@ -53,3 +53,8 @@ TARGET_SYSTEM_PROP += $(PLATFORM_PATH)/system.prop
 # Audio
 # Android 10 dropped the legacy audio_policy.conf format
 USE_XML_AUDIO_POLICY_CONF := 1
+
+# Wi-Fi
+# brcmfmac (nl80211) without a vendor Wi-Fi HAL or driver command library
+BOARD_WPA_SUPPLICANT_DRIVER := NL80211
+WPA_SUPPLICANT_VERSION := VER_0_8_X

@@ -47,3 +47,12 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@3.0-impl \
     android.hardware.keymaster@3.0-service
+
+# Permissions
+# The Go profile (go_handheld_core_hardware.xml) leaves out app widgets, which
+# Trebuchet needs; Ethernet and USB host start EthernetService and UsbHostManager.
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.software.app_widgets.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.app_widgets.xml \
+    frameworks/native/data/etc/android.hardware.ethernet.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.ethernet.xml \
+    frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml \
+    $(PLATFORM_PATH)/permissions/rpi_unavailable_features.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/rpi_unavailable_features.xml

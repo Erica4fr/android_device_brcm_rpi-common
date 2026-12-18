@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Features that go_handheld_core_hardware.xml and handheld_system.mk declare
+     but this build cannot provide yet. Remove each line when its HAL is added. -->
+<permissions>
+    <!-- No Bluetooth HAL yet: com.android.bluetooth aborts on btHci != nullptr -->
+    <unavailable-feature name="android.hardware.bluetooth" />
+    <!-- No Wi-Fi yet: SipService needs WifiManager and crashes com.android.phone -->
+    <unavailable-feature name="android.software.sip" />
+    <unavailable-feature name="android.software.sip.voip" />
+</permissions>

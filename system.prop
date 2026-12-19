@@ -1,0 +1,4 @@
+# Audio
+# HDMI goes to a TV or monitor with its own volume control: start media at
+# full volume instead of a third of the range
+ro.config.media_vol_default=15

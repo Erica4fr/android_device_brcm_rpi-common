@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- No hardware codecs yet. The software codecs (c2.android.*) come from the
+     com.android.media.swcodec APEX. This file still has to exist: without it
+     the OMX store fails to parse, MediaCodecList stops at the OMX builder and
+     never lists the Codec2 ones, so there is no decoder at all. -->
+<MediaCodecs>
+</MediaCodecs>

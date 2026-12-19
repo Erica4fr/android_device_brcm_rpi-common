@@ -45,6 +45,11 @@ PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml \
     frameworks/av/services/audiopolicy/config/surround_sound_configuration_5_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/surround_sound_configuration_5_0.xml
 
+# Media
+# Codec list for the OMX store (see media/media_codecs.xml)
+PRODUCT_COPY_FILES += \
+    $(PLATFORM_PATH)/media/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml
+
 # Keymaster
 # Software implementation; keystore aborts when no keymaster HAL exists.
 PRODUCT_PACKAGES += \

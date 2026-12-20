@@ -47,6 +47,12 @@ BOARD_ROOT_EXTRA_FOLDERS := boot
 # SELinux
 BOARD_SEPOLICY_DIRS += $(PLATFORM_PATH)/sepolicy
 
+# VNDK
+# Full VNDK. Same-process HALs (the graphics mapper and gralloc) that the
+# media.swcodec APEX loads need their dependencies in /system/lib/vndk-sp-29,
+# which a VNDK-lite build doesn't install; without them video can't play.
+BOARD_VNDK_VERSION := current
+
 # Properties
 TARGET_SYSTEM_PROP += $(PLATFORM_PATH)/system.prop
 

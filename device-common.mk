@@ -51,6 +51,17 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(PLATFORM_PATH)/media/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml
 
+# Camera
+# USB (UVC) webcams through the AOSP external camera provider. Without
+# /vendor/etc/external_camera_config.xml it keeps its defaults: 640x480 up
+# to 30 fps, 1280x720 up to 7.5 and 1920x1080 up to 5, which suits the CPU.
+PRODUCT_PACKAGES += \
+    android.hardware.camera.provider@2.4-external-service \
+    android.hardware.camera.provider@2.4-impl
+
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.camera.external.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.external.xml
+
 # Keymaster
 # Software implementation; keystore aborts when no keymaster HAL exists.
 PRODUCT_PACKAGES += \

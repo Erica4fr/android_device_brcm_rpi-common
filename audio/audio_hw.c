@@ -25,7 +25,8 @@
  * jack. The vc4-hdmi card only accepts IEC958 subframes, which tinyalsa
  * can't open, so it isn't used.
  *
- * AudioFlinger applies the volume in software. There is no capture.
+ * AudioFlinger applies the volume in software. There is no capture here:
+ * microphones are USB and go through audio.usb.default.
  */
 
 #define LOG_TAG "audio_hw_rpi"
@@ -52,6 +53,9 @@
 #define OUT_FRAME_SIZE (2 * sizeof(int16_t))
 #define OUT_PERIOD_SIZE 1024
 #define OUT_PERIOD_COUNT 4
+
+/* Input buffer size reported for other modules, as the AOSP stub HAL does */
+#define IN_BUFFER_MS 20
 
 #define ROUTE_CTL "PCM Playback Route"
 #define ROUTE_HEADPHONES 1
@@ -361,10 +365,21 @@ static void adev_close_input_stream(struct audio_hw_device *dev, struct audio_st
 {
 }
 
+/*
+ * AudioFlinger asks the primary HAL for the input buffer size even when the
+ * capture goes through another module. On Android 10 a zero answer leaves
+ * its result uninitialized, AudioRecord::getMinFrameCount() overflows and
+ * the recording app aborts, so answer with 20 ms of the requested format.
+ */
 static size_t adev_get_input_buffer_size(const struct audio_hw_device *dev,
                                          const struct audio_config *config)
 {
-    return 0;
+    size_t frames = IN_BUFFER_MS * config->sample_rate / 1000;
+    size_t channels = audio_channel_count_from_in_mask(config->channel_mask);
+    size_t sample = audio_has_proportional_frames(config->format) ?
+            audio_bytes_per_sample(config->format) : 4;
+
+    return frames * channels * sample;
 }
 
 static int adev_init_check(const struct audio_hw_device *dev)

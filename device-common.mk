@@ -79,8 +79,10 @@ PRODUCT_COPY_FILES += \
 
 # Wi-Fi
 # No vendor Wi-Fi HAL: Android 10 then uses wlan0 (wifi.interface) directly,
-# with brcmfmac and wpa_supplicant over HIDL.
+# with brcmfmac and wpa_supplicant over HIDL. The hotspot runs hostapd on the
+# same wlan0, so the Wi-Fi client stops while it is on.
 PRODUCT_PACKAGES += \
+    hostapd \
     wpa_supplicant
 
 PRODUCT_COPY_FILES += \

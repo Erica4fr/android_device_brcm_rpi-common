@@ -1,0 +1,13 @@
+# init.d: runs every executable file in /system/etc/init.d as root, in name
+# order (see sysinit). LineageOS started it the same way up to 16.0.
+#
+# The service runs in the su domain, which only exists on userdebug and eng
+# builds; without a domain, init refuses to start it.
+service sysinit /system/bin/sysinit
+    user root
+    oneshot
+    disabled
+    seclabel u:r:su:s0
+
+on post-fs-data
+    start sysinit

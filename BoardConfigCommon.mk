@@ -56,6 +56,9 @@ BOARD_VNDK_VERSION := current
 # Properties
 TARGET_SYSTEM_PROP += $(PLATFORM_PATH)/system.prop
 
+# File modes the system image needs beyond AOSP's (see the file)
+TARGET_FS_CONFIG_GEN += $(PLATFORM_PATH)/config.fs
+
 # Audio
 # Android 10 dropped the legacy audio_policy.conf format
 USE_XML_AUDIO_POLICY_CONF := 1

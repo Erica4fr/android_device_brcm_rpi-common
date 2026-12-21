@@ -110,6 +110,17 @@ PRODUCT_COPY_FILES += \
     $(PLATFORM_PATH)/ssh/sshd.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/sshd.rc
 endif
 
+# init.d, as LineageOS had it up to 16.0: scripts in /system/etc/init.d,
+# and /data/local/userinit.sh through 90userinit, run as root at boot.
+# Debuggable builds only, like su
+ifneq ($(TARGET_BUILD_VARIANT),user)
+PRODUCT_COPY_FILES += \
+    $(PLATFORM_PATH)/initd/sysinit:$(TARGET_COPY_OUT_SYSTEM)/bin/sysinit \
+    $(PLATFORM_PATH)/initd/sysinit.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/sysinit.rc \
+    $(PLATFORM_PATH)/initd/00banner:$(TARGET_COPY_OUT_SYSTEM)/etc/init.d/00banner \
+    $(PLATFORM_PATH)/initd/90userinit:$(TARGET_COPY_OUT_SYSTEM)/etc/init.d/90userinit
+endif
+
 # Root access from Developer options: Lineage's su with its daemon, for
 # debuggable builds
 ifneq ($(TARGET_BUILD_VARIANT),user)

@@ -89,3 +89,8 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml \
     $(PLATFORM_PATH)/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf \
     $(PLATFORM_PATH)/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf
+
+# Hotspot clients: best effort instead of the priority that upstream
+# DSCP marks would give their downloads (see the script).
+PRODUCT_COPY_FILES += \
+    $(PLATFORM_PATH)/wifi/oem-iptables-init.sh:$(TARGET_COPY_OUT_SYSTEM)/bin/oem-iptables-init.sh

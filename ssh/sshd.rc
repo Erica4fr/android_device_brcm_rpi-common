@@ -1,0 +1,15 @@
+# SSH server, switched by persist.sys.sshd from Developer options.
+#
+# Lineage ships sshd and start-ssh, which creates the host keys under
+# /data/ssh, but no service. sshd runs as root to switch users, in the su
+# domain, which only exists on userdebug and eng builds.
+service sshd /system/bin/start-ssh
+    class main
+    disabled
+    seclabel u:r:su:s0
+
+on property:persist.sys.sshd=1
+    start sshd
+
+on property:persist.sys.sshd=0
+    stop sshd

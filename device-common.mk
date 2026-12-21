@@ -94,3 +94,10 @@ PRODUCT_COPY_FILES += \
 # DSCP marks would give their downloads (see the script).
 PRODUCT_COPY_FILES += \
     $(PLATFORM_PATH)/wifi/oem-iptables-init.sh:$(TARGET_COPY_OUT_SYSTEM)/bin/oem-iptables-init.sh
+
+# SSH server for debuggable builds, off until it is switched on in
+# Developer options
+ifneq ($(TARGET_BUILD_VARIANT),user)
+PRODUCT_COPY_FILES += \
+    $(PLATFORM_PATH)/ssh/sshd.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/sshd.rc
+endif

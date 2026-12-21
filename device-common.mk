@@ -101,3 +101,10 @@ ifneq ($(TARGET_BUILD_VARIANT),user)
 PRODUCT_COPY_FILES += \
     $(PLATFORM_PATH)/ssh/sshd.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/sshd.rc
 endif
+
+# Root access from Developer options: Lineage's su with its daemon, for
+# debuggable builds
+ifneq ($(TARGET_BUILD_VARIANT),user)
+PRODUCT_PACKAGES += \
+    lineage-su
+endif

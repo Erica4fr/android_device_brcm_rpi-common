@@ -7,3 +7,7 @@ ro.config.media_vol_default=15
 # No modem: ConnectivityService drops the mobile network types, so the
 # RIL never asks for the radio HAL; Lineage's init reads the 1 as well
 ro.radio.noril=1
+
+# Mouse right button as Back: the Pi has no Back button, and a TV has no
+# touch screen to swipe back from
+ro.input.right_button_back=1

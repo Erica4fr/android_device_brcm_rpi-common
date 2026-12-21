@@ -90,6 +90,10 @@ PRODUCT_COPY_FILES += \
     $(PLATFORM_PATH)/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf \
     $(PLATFORM_PATH)/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf
 
+# Keyboard function keys as Android buttons (see the file)
+PRODUCT_COPY_FILES += \
+    $(PLATFORM_PATH)/keylayout/Generic.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/Generic.kl
+
 # Hotspot clients: best effort instead of the priority that upstream
 # DSCP marks would give their downloads (see the script).
 PRODUCT_COPY_FILES += \

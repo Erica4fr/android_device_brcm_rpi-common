@@ -90,6 +90,10 @@ PRODUCT_COPY_FILES += \
     $(PLATFORM_PATH)/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf \
     $(PLATFORM_PATH)/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf
 
+# Keep the TV in landscape when an app asks for portrait (see the file)
+PRODUCT_COPY_FILES += \
+    $(PLATFORM_PATH)/display/display_settings.xml:$(TARGET_COPY_OUT_VENDOR)/etc/display_settings.xml
+
 # Keyboard function keys as Android buttons (see the file)
 PRODUCT_COPY_FILES += \
     $(PLATFORM_PATH)/keylayout/Generic.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/Generic.kl

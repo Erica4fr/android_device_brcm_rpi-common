@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<!-- Initial window manager settings, copied to /data/system/display_settings.xml
+     on first boot. fixedToUserRotation="2" (enabled) keeps the screen in its own
+     landscape rotation when an app asks for portrait, so a portrait app no longer
+     turns the TV picture sideways. Android 10 dropped config_forceDefaultOrientation,
+     which lineage-rpi used for this up to 15.1. -->
+<display-settings>
+    <display name="local:0" fixedToUserRotation="2" />
+</display-settings>
